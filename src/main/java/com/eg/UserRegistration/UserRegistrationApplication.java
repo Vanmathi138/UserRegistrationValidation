@@ -1,5 +1,6 @@
 package com.eg.UserRegistration;
 
+import com.eg.UserRegistration.exception.InvalidUserDetailException;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -47,7 +48,7 @@ public class UserRegistrationApplication {
 	}
 
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InvalidUserDetailException {
 
 		SpringApplication.run(UserRegistrationApplication.class, args);
 
