@@ -1,6 +1,7 @@
 package com.eg.UserRegistration;
 
-import java.util.regex.*;
+import com.eg.UserRegistration.exception.InvalidUserDetailException;
+
 
 public class UserValidator {
 
@@ -8,8 +9,13 @@ public class UserValidator {
         return name.matches("^[A-Z][a-zA-Z]{2,}$");
     }
 
-    public static boolean isValidEmail(String email) {
-        return email.matches("^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(\\.[a-zA-Z]{2,}){1,2}$");
+    public static boolean isValidEmail(String email) throws InvalidUserDetailException {
+        String regex ="^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(\\.[a-zA-Z]{2,}){1,2}$";
+        if(email.matches(regex)){
+            return true;
+        }else {
+            throw new InvalidUserDetailException("Invalid email: "+email);
+        }
     }
 
     public static boolean isValidMobile(String mobile) {

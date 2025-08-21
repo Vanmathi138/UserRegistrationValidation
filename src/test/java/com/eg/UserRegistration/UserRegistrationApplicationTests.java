@@ -1,5 +1,6 @@
 package com.eg.UserRegistration;
 
+import com.eg.UserRegistration.exception.InvalidUserDetailException;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,12 +30,12 @@ public class UserRegistrationApplicationTests {
 
 //email
 	@Test
-	void validEmail() {
+	void validEmail() throws InvalidUserDetailException {
 		assertTrue(UserValidator.isValidEmail("abc.xyz@bl.co.in"));
 	}
 
 	@Test
-	void invalidEmail() {
+	void invalidEmail() throws InvalidUserDetailException{
 		assertFalse(UserValidator.isValidEmail("abc@.in"));
 	}
 
