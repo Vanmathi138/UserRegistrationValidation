@@ -110,6 +110,19 @@ public class UserRegistrationApplication {
 		}
 		scanner.close();
 
+		try {
+			System.out.println(UserValidatorLambda.validateFirstName.validate("John"));
+			System.out.println(UserValidatorLambda.validateLastName.validate("Smith"));
+			System.out.println(UserValidatorLambda.validateEmail.validate("abc.xyz@bl.co.in"));
+			System.out.println(UserValidatorLambda.validateMobile.validate("91 9876543210"));
+			System.out.println(UserValidatorLambda.validatePassword.validate("Abc@1234"));
+
+			// Sad case - should throw Exception
+			System.out.println(UserValidatorLambda.validateFirstName.validate("jo"));
+		} catch (InvalidUserDetailException e) {
+			System.out.println(e.getMessage());
+		}
+
 	}
 
 }
